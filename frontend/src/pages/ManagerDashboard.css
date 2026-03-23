@@ -1,0 +1,127 @@
+.manager-dashboard {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.manager-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.manager-search { position: relative; }
+.manager-search .input-field { padding-left: 16px; }
+
+/* Client list */
+.clients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.client-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  border: 1px solid var(--gray-200);
+}
+.client-row:hover {
+  background: var(--blue-light);
+  box-shadow: 0 2px 8px rgba(0, 101, 179, 0.08);
+}
+.client-row-unread {
+  border-left: 4px solid var(--blue-primary);
+  background: #f0f7ff;
+}
+.client-row-unread:hover { background: var(--blue-light); }
+
+/* Avatar */
+.client-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: var(--blue-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Info */
+.client-info { flex: 1; min-width: 0; }
+
+.client-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.client-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+.client-phone {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+.client-last-msg {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+/* Unread badge */
+.unread-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--blue-primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Date */
+.client-date {
+  font-size: 12px;
+  color: var(--gray-400);
+  flex-shrink: 0;
+}
+
+/* Badge sm */
+.badge-sm {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+/* Empty */
+.manager-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--gray-500);
+}
+
+@media (max-width: 480px) {
+  .client-last-msg { display: none; }
+  .client-date { display: none; }
+}

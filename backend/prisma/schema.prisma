@@ -1,0 +1,61 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  phone     String   @unique
+  name      String
+  role      String   @default("client")
+  status    String   @default("active")
+  offer     String?
+  documents String?
+  createdAt DateTime @default(now())
+
+  sessions Session[]
+  messages Message[]
+}
+
+model Manager {
+  id        String   @id @default(uuid())
+  login     String   @unique
+  password  String
+  name      String
+  role      String   @default("manager")
+  createdAt DateTime @default(now())
+
+  sessions Session[]
+}
+
+model Session {
+  token     String   @id
+  role      String
+  name      String?
+  createdAt DateTime @default(now())
+
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  managerId String?
+  manager   Manager? @relation(fields: [managerId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id         String    @id @default(uuid())
+  clientId   String
+  client     User      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  sender     String
+  senderName String?
+  text       String    @default("")
+  file       String?
+  replyTo    String?
+  createdAt  DateTime  @default(now())
+  editedAt   DateTime?
+  readAt     DateTime?
+}
